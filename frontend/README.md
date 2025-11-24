@@ -1,70 +1,129 @@
-# Getting Started with Create React App
+A full-stack application with FastAPI backend and React frontend for managing status checks.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Features
 
-## Available Scripts
+- Create and view status checks
+- RESTful API with FastAPI
+- React frontend with Tailwind CSS
+- MongoDB database integration
 
-In the project directory, you can run:
+## Tech Stack
 
-### `npm start`
+**Backend:**
+- FastAPI
+- MongoDB (Motor async driver)
+- Python 3.8+
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+**Frontend:**
+- React 18
+- Tailwind CSS
+- Craco
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Prerequisites
 
-### `npm test`
+- Python 3.8 or higher
+- Node.js 16 or higher
+- MongoDB installed and running
+- npm or yarn
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Installation
 
-### `npm run build`
+### 1. Clone the repository
+``````bash
+git clone https://github.com/Aditi0004/idifos.git
+cd idifos
+``````
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 2. Backend Setup
+``````bash
+cd backend
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# Create virtual environment
+python -m venv venv
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# Activate virtual environment (Windows)
+venv\Scripts\activate
 
-### `npm run eject`
+# Install dependencies
+pip install -r requirements.txt
+``````
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 3. Frontend Setup
+``````bash
+cd frontend
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# Install dependencies
+npm install
+``````
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 4. Environment Configuration
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+**Backend** (backend/.env):
+``````
+MONGO_URL=mongodb://localhost:27017
+DB_NAME=test_database
+CORS_ORIGINS=*
+``````
 
-## Learn More
+**Frontend** (frontend/.env):
+``````
+REACT_APP_API_URL=http://localhost:8000
+``````
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Running the Application
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Start MongoDB
 
-### Code Splitting
+Make sure MongoDB is running on your machine.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Start Backend Server
+``````bash
+cd backend
+# Activate virtual environment
+venv\Scripts\activate
+# Start server
+uvicorn server:app --reload --host 0.0.0.0 --port 8000
+``````
 
-### Analyzing the Bundle Size
+Backend will be available at: http://localhost:8000
+API docs at: http://localhost:8000/docs
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Start Frontend Development Server
 
-### Making a Progressive Web App
+Open a new terminal:
+``````bash
+cd frontend
+npm start
+``````
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Frontend will be available at: http://localhost:3000
 
-### Advanced Configuration
+## API Endpoints
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- **GET /api/** - Returns welcome message
+- **POST /api/status** - Create a new status check
+  - Body: ``{ "client_name": "string" }``
+- **GET /api/status** - Get all status checks
 
-### Deployment
+## Project Structure
+``````
+idifos/
+├── backend/
+│   ├── .env
+│   ├── requirements.txt
+│   └── server.py
+├── frontend/
+│   ├── public/
+│   │   └── index.html
+│   ├── src/
+│   │   ├── App.js
+│   │   ├── index.js
+│   │   └── index.css
+│   ├── .env
+│   ├── package.json
+│   └── tailwind.config.js
+├── .gitignore
+└── README.md
+``````
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## License
